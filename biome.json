@@ -1,0 +1,18 @@
+{
+  "files": { "includes": ["**", "!!**/node_modules", "!!**/package-lock.json", "!!**/*.md"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "javascript": { "formatter": { "quoteStyle": "single", "trailingCommas": "es5" } },
+  "overrides": [
+    {
+      "includes": ["src/*.js"],
+      "linter": {
+        "rules": {
+          "performance": { "noDelete": "off" },
+          "suspicious": { "noVar": "off", "noPrototypeBuiltins": "off" },
+          "complexity": { "useArrowFunction": "off" }
+        }
+      }
+    }
+  ],
+  "linter": { "rules": { "suspicious": { "noRedundantUseStrict": "off" } } }
+}
