@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added `flatten(root, getChildren)` to select or filter children per node.
+  Callback results determine traversal, and each shallow copy keeps all own
+  enumerable properties. The property-key form still removes the selected key.
+
 ## 1.1.0 (2026-12-23)
 
 - Added TypeScript declarations that infer the output rows and omit the

@@ -89,7 +89,13 @@ try {
     example('example.js'),
     ['docs', 'guide', 'install', 'api'].map((name) => ({ name }))
   );
-  assert.deepEqual(example('example.mjs'), [{ id: 1 }, { id: 2 }]);
+  assert.deepEqual(example('example.mjs'), [
+    {
+      id: 'home',
+      items: [{ id: 'docs' }, { id: 'drafts', hidden: true, items: [{ id: 'preview' }] }],
+    },
+    { id: 'docs' },
+  ]);
   assert.deepEqual(example('typescript.mjs'), ['docs', 'api']);
   console.log('Packed JavaScript, TypeScript and README examples passed.');
 } finally {

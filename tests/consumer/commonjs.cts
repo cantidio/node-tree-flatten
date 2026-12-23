@@ -17,3 +17,12 @@ const _wrong: string = nodes[0].id;
 const _leaf: { name: string }[] = flatten({ name: 'leaf' }, 'children');
 const unchanged = flatten({ kids: [root] });
 unchanged[0].kids[0].id;
+
+const selected = flatten(root, (node) => node.kids);
+const firstChild: Tree | undefined = selected[0].kids?.[0];
+if (firstChild !== root.kids?.[0] || selected.length !== 2) throw new Error('Incorrect selection');
+
+// @ts-expect-error Selectors must return an array or a nullish value.
+const _invalid = () => flatten(root, (node) => node.id);
+// @ts-expect-error The selector receives a Tree.
+const _missing = () => flatten(root, (node) => node.missing);
