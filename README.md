@@ -15,6 +15,9 @@ No runtime dependencies. Includes TypeScript declarations.
 npm install tree-flatten
 ```
 
+Import from `tree-flatten` in both CommonJS and ES modules. If you used a
+`tree-flatten/build/...` path in 1.0.0, switch to the package name in 1.1.0.
+
 ## Quick start with CommonJS
 
 ```js
@@ -101,12 +104,14 @@ npm run test:package
 npm run test:performance
 ```
 
-Edit the CommonJS files in `build/` directly. They retain the original npm
-paths and require no compilation. The package test installs the local tarball
-and runs the examples above. The performance test compares eight tree shapes
-with the published 1.0.0 package. It reports the median of 15 samples after
-five warm-ups and fails if a median exceeds the baseline by more than 10%.
-Use `npm run benchmark` for timings alone.
+The package loads `src/tree-flatten.js` directly, with types in
+`src/tree-flatten.d.ts`. No compilation is required. The package test installs
+the local tarball and runs the examples above.
+
+The performance test compares eight tree shapes with the published 1.0.0
+package. It reports the median of 15 samples after five warm-ups and fails
+if a median exceeds the baseline by more than 10%. Use `npm run benchmark`
+for timings alone.
 
 ## License
 

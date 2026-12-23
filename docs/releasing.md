@@ -3,15 +3,15 @@
 CI only validates the package. Publishing, tags and GitHub releases are manual
 maintainer decisions.
 
-1. Review the changes against [Semantic Versioning](https://semver.org/). The
-   proposed next release is **1.1.0** because the declarations add a new
-   TypeScript interface to the existing JavaScript API.
+1. Review the changes against [Semantic Versioning](https://semver.org/).
+   Document any import path changes and migration steps in the changelog.
 2. Once the version is approved, update the package and lockfile together
    without creating a tag, then date the changelog. Review the diff and wait
    for the Node LTS matrix to pass on `master`.
 3. In a clean checkout run the development checks in the README. Inspect
    `npm pack --dry-run` and the actual tarball from `npm pack`. Expect only
-   the license, README, package metadata, two CommonJS files and two declarations.
+   `LICENSE`, `README.md`, `package.json`, `src/tree-flatten.js` and
+   `src/tree-flatten.d.ts`.
    Run `publint --strict` and `attw` on that tarball using current stable tools.
 4. Check the npm package's maintainers, two-factor authentication and old
    Travis credentials. Revoke any obsolete deployment token that is still

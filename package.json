@@ -20,10 +20,15 @@
   "bugs": {
     "url": "https://github.com/cantidio/node-tree-flatten/issues"
   },
-  "main": "build/index.js",
+  "main": "./src/tree-flatten.js",
+  "types": "./src/tree-flatten.d.ts",
+  "type": "commonjs",
+  "files": [
+    "src"
+  ],
   "scripts": {
     "test": "node --test tests/*.js",
-    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"build/*.js\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/*.js",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/*.js\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/*.js",
     "lint": "biome check --error-on-warnings .",
     "format": "biome format --write .",
     "benchmark": "node benchmarks/flatten.js",
@@ -34,13 +39,5 @@
     "@biomejs/biome": "2.6.12",
     "tree-flatten-v1": "npm:tree-flatten@1.0.0",
     "typescript": "7.1.2"
-  },
-  "files": [
-    "build/index.js",
-    "build/tree-flatten.js",
-    "build/index.d.ts",
-    "build/tree-flatten.d.ts"
-  ],
-  "type": "commonjs",
-  "types": "build/index.d.ts"
+  }
 }

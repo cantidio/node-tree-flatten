@@ -1,5 +1,4 @@
 import flatten from 'tree-flatten';
-import legacy from 'tree-flatten/build/index.js';
 
 const key = Symbol('branches');
 const tree = {
@@ -8,8 +7,7 @@ const tree = {
 } as const;
 const nodes = flatten(tree, key);
 const kinds: ('root' | 'branch' | 'leaf')[] = nodes.map((node) => node.kind);
-if (kinds.join() !== 'root,branch,leaf' || flatten !== legacy)
-  throw new Error('Incorrect ESM result');
+if (kinds.join() !== 'root,branch,leaf') throw new Error('Incorrect ESM result');
 for (const node of nodes) {
   if (node.kind === 'leaf') {
     const value: 42 = node.value;

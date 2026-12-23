@@ -1,5 +1,4 @@
 import flatten = require('tree-flatten');
-import legacy = require('tree-flatten/build/tree-flatten');
 
 interface Tree {
   id: number;
@@ -9,7 +8,7 @@ interface Tree {
 const root: Tree = { id: 1, kids: [{ id: 2, kids: null }] };
 const nodes = flatten(root, 'kids');
 const ids: number[] = nodes.map((node) => node.id);
-if (ids.join() !== '1,2' || legacy !== flatten) throw new Error('Incorrect CommonJS result');
+if (ids.join() !== '1,2') throw new Error('Incorrect CommonJS result');
 // @ts-expect-error The child property has been removed.
 nodes[0].kids;
 // @ts-expect-error The output preserves the id type.

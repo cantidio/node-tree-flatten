@@ -4,7 +4,7 @@
   "javascript": { "formatter": { "quoteStyle": "single", "trailingCommas": "es5" } },
   "overrides": [
     {
-      "includes": ["build/*.js"],
+      "includes": ["src/*.js"],
       "linter": {
         "rules": {
           "performance": { "noDelete": "off" },

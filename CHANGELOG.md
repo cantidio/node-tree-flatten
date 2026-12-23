@@ -3,7 +3,10 @@
 ## 1.1.0 (2026-12-23)
 
 - Added TypeScript declarations that infer the output rows and omit the
-  selected child key. CommonJS paths and ES module default imports still work.
+  selected child key.
+- Moved the implementation to `src/` and removed `build/`. CommonJS and ES
+  module imports from `tree-flatten` are unchanged. Replace any deep imports
+  under `tree-flatten/build` with the package name.
 - Switched to iterative depth-first traversal for ordinary child arrays.
   Deep trees no longer exhaust the call stack, and wide trees avoid repeated
   array concatenation. Traversal order and shallow-copy behavior are unchanged.

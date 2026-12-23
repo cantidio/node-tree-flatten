@@ -175,7 +175,7 @@ describe('working tree', () => regressionTests(require('..')));
 test('legacy runtimes without Object.assign or Set copy own properties and detect cycles', () => {
   const { readFileSync } = require('node:fs');
   const { createContext, runInContext } = require('node:vm');
-  const filename = require.resolve('../build/tree-flatten');
+  const filename = require.resolve('..');
   const context = createContext({ module: {}, Set: undefined });
   runInContext('Object.assign = undefined', context);
   runInContext(readFileSync(filename, 'utf8'), context, { filename });

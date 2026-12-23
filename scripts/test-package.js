@@ -32,11 +32,9 @@ try {
   assert.deepEqual(files, [
     'LICENSE',
     'README.md',
-    'build/index.d.ts',
-    'build/index.js',
-    'build/tree-flatten.d.ts',
-    'build/tree-flatten.js',
     'package.json',
+    'src/tree-flatten.d.ts',
+    'src/tree-flatten.js',
   ]);
   console.log(pack.filename, pack.size, 'bytes', files);
   writeFileSync(join(cwd, 'package.json'), '{"private":true}');
