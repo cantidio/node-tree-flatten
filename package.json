@@ -27,7 +27,8 @@
     "lint": "biome check --error-on-warnings .",
     "format": "biome format --write .",
     "benchmark": "node benchmarks/flatten.js",
-    "test:package": "node scripts/test-package.js"
+    "test:package": "node scripts/test-package.js",
+    "test:performance": "node benchmarks/flatten.js --check"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",

@@ -62,6 +62,26 @@ function regressionTests(flatten) {
     }
   });
 
+  test('preserves observable child reads and key coercions', () => {
+    let reads = 0;
+    let coercions = 0;
+    const root = {
+      get children() {
+        reads++;
+        return [{ id: 1 }];
+      },
+    };
+    const key = {
+      toString() {
+        coercions++;
+        return 'children';
+      },
+    };
+    assert.deepEqual(flatten(root, key), [{}, { id: 1 }]);
+    assert.equal(reads, 4);
+    assert.equal(coercions, 6);
+  });
+
   test('reads inherited children but only copies own enumerable properties', () => {
     assert.throws(() => flatten({}, 'constructor'), TypeError);
     const root = Object.create({ inherited: 1, children: [{ id: 2 }] });

@@ -33,3 +33,5 @@ jobs:
         run: npm run coverage
       - name: Install the tarball and test JavaScript and TypeScript consumers
         run: npm run test:package
+      - name: Compare traversal performance with npm 1.0.0
+        run: npm run test:performance
