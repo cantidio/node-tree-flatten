@@ -113,6 +113,9 @@ function regressionTests(flatten) {
   test('respects custom map methods on collections', () => {
     const items = { length: 1, map: (visit) => [visit({ id: 2 })] };
     assert.deepEqual(flatten({ id: 1, items }, 'items'), [{ id: 1 }, { id: 2 }]);
+    const custom = [{ id: 3 }];
+    custom.map = items.map;
+    assert.deepEqual(flatten({ items: custom }, 'items'), [{}, { id: 2 }]);
     assert.deepEqual(flatten({ items: new Uint8Array([1]) }, 'items'), [{}, 0]);
   });
 
@@ -149,14 +152,36 @@ function regressionTests(flatten) {
 describe('npm 1.0.0', () => regressionTests(require('tree-flatten-v1')));
 describe('working tree', () => regressionTests(require('..')));
 
-test('the legacy fallback copies only own properties without Object.assign', () => {
+test('legacy runtimes without Object.assign or Set copy own properties and detect cycles', () => {
   const { readFileSync } = require('node:fs');
-  const { runInNewContext } = require('node:vm');
+  const { createContext, runInContext } = require('node:vm');
   const filename = require.resolve('../build/tree-flatten');
-  const context = { module: {} };
-  runInNewContext('Object.assign = undefined', context);
-  runInNewContext(readFileSync(filename, 'utf8'), context, { filename });
+  const context = createContext({ module: {}, Set: undefined });
+  runInContext('Object.assign = undefined', context);
+  runInContext(readFileSync(filename, 'utf8'), context, { filename });
   const root = Object.create({ inherited: 1 });
-  root.k = [{ id: 2 }];
+  root.k = runInContext('[{ id: 2 }]', context);
   assert.deepEqual(structuredClone(context.module.exports(root, 'k')), [{}, { id: 2 }]);
+  root.k.push(root);
+  assert.throws(() => context.module.exports(root, 'k'), { name: 'RangeError' });
+});
+
+test('visits 50000 levels without exhausting the call stack', () => {
+  const flatten = require('..');
+  let root = { id: 49999 };
+  for (let id = 49998; id >= 0; id--) root = { id, children: [root] };
+  const result = flatten(root, 'children');
+  assert.equal(result.length, 50000);
+  for (const [id, node] of result.entries()) {
+    assert.equal(node.id, id);
+    assert.equal('children' in node, false);
+  }
+});
+
+test('arrays from a different realm also use iterative traversal', () => {
+  const { runInNewContext } = require('node:vm');
+  const root = runInNewContext(
+    'let tree = {}; for (let i = 0; i < 10000; i++) tree = { k: [tree] }; tree'
+  );
+  assert.equal(require('..')(root, 'k').length, 10001);
 });

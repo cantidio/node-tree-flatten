@@ -26,7 +26,8 @@
     "test": "node --test tests/*.js",
     "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"build/*.js\" tests/*.js",
     "lint": "biome check --error-on-warnings .",
-    "format": "biome format --write ."
+    "format": "biome format --write .",
+    "benchmark": "node benchmarks/flatten.js"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
