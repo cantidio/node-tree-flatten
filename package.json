@@ -1,18 +1,17 @@
 {
   "name": "tree-flatten",
   "version": "1.0.0",
-  "description": "Flatten nested tree objects to array",
+  "description": "Flatten a tree into a depth-first array of shallow copies without mutating the input",
   "author": "Cantidio Fontes <aniquilatorbloody@gmail.com>",
   "license": "MIT",
   "homepage": "https://github.com/cantidio/node-tree-flatten#readme",
   "keywords": [
     "tree",
-    "object",
     "flatten",
-    "recursive",
-    "depth",
     "array",
-    "for"
+    "depth-first",
+    "preorder",
+    "traversal"
   ],
   "repository": {
     "type": "git",
@@ -27,14 +26,20 @@
     "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"build/*.js\" tests/*.js",
     "lint": "biome check --error-on-warnings .",
     "format": "biome format --write .",
-    "benchmark": "node benchmarks/flatten.js"
+    "benchmark": "node benchmarks/flatten.js",
+    "test:package": "node scripts/test-package.js"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
-    "tree-flatten-v1": "npm:tree-flatten@1.0.0"
+    "tree-flatten-v1": "npm:tree-flatten@1.0.0",
+    "typescript": "7.1.2"
   },
   "files": [
     "build/index.js",
-    "build/tree-flatten.js"
-  ]
+    "build/tree-flatten.js",
+    "build/index.d.ts",
+    "build/tree-flatten.d.ts"
+  ],
+  "type": "commonjs",
+  "types": "build/index.d.ts"
 }
