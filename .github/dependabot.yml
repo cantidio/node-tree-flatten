@@ -1,0 +1,13 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    ignore:
+      # Keep the regression baseline fixed at the original release.
+      - dependency-name: tree-flatten-v1
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
