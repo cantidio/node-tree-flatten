@@ -65,7 +65,7 @@ rows[0].items === menu.items; // true
 ## TypeScript
 
 Give the root a recursive type with optional child properties when leaves
-omit them. For different node shapes, use a union as the node type.
+omit them.
 
 ```ts
 import flatten from 'tree-flatten';
@@ -81,6 +81,10 @@ const folders = flatten(root, node => node.children); // Folder[]
 const names: string[] = folders.map(folder => folder.name);
 // ['docs', 'api']
 ```
+
+If `Entry` is a union of folders and files, TypeScript can narrow a root
+initialized as a folder to just the folder type. Use `flatten<Entry>(root, getChildren)`
+so the callback and returned rows use the full union.
 
 For TypeScript in CommonJS mode, use `import flatten = require('tree-flatten')`.
 
