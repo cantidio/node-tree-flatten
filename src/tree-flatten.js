@@ -25,16 +25,19 @@ function hasChildren(node, key) {
 }
 
 function flattenTree(root, key) {
+  if (typeof key === 'function') return flattenChildren(root, null, [], key);
+
   var result = [copyNode(root, key)];
   if (!hasChildren(root, key)) return result;
   return flattenChildren(root, key, result);
 }
 
-function flattenChildren(root, key, result) {
-  var stack = [];
+function flattenChildren(root, key, result, getChildren) {
+  // Each frame links to its parent so shallow trees need no separate stack array.
+  var frame = null;
   var active = null;
 
-  function descend(node) {
+  function descendByKey(node) {
     var children = node[key];
 
     var map = children.map;
@@ -60,36 +63,62 @@ function flattenChildren(root, key, result) {
       return;
     }
 
+    checkCycle(node);
+    pushChildren(node, children);
+  }
+
+  function visitSelected(node) {
+    if (node === null || node === undefined) throw new TypeError('Expected a tree node');
+    checkCycle(node);
+    result.push(assign({}, node));
+    var children = getChildren(node);
+    if (children === null || children === undefined) return;
+    if (!Array.isArray(children)) throw new TypeError('Expected an array of children');
+    if (children.length) pushChildren(node, children);
+  }
+
+  // Reject back edges before calling the selector again on an ancestor.
+  function checkCycle(node) {
+    if (active) {
+      if (active.has(node)) throw new RangeError('Circular tree');
+      return;
+    }
+    var ancestor;
+    for (ancestor = frame; ancestor; ancestor = ancestor.parent) {
+      if (ancestor.node === node) throw new RangeError('Circular tree');
+    }
+  }
+
+  function pushChildren(node, children) {
     // Only ancestors are active. Shared subtrees must be visited again.
-    if (!active && stack.length && typeof Set === 'function') {
+    if (!active && frame && typeof Set === 'function') {
       active = new Set();
       active.add(root);
     }
-    var circular = active
-      ? active.has(node)
-      : stack.some(function (frame) {
-          return frame.node === node;
-        });
-    if (circular) throw new RangeError('Circular tree');
     if (active) active.add(node);
-    stack.push({ node: node, children: children, length: children.length, index: 0 });
+    frame = { parent: frame, node: node, children: children, length: children.length, index: 0 };
   }
 
-  var frame, index, child;
-  descend(root);
-  while (stack.length) {
-    frame = stack[stack.length - 1];
+  var index, child;
+  if (getChildren) visitSelected(root);
+  else descendByKey(root);
+
+  while (frame) {
     if (frame.index === frame.length) {
       if (active) active.delete(frame.node);
-      stack.pop();
+      frame = frame.parent;
+      continue;
+    }
+
+    // Like Array#map, skip holes and ignore appends during traversal.
+    index = frame.index++;
+    if (!(index in frame.children)) continue;
+    child = frame.children[index];
+    if (getChildren) {
+      visitSelected(child);
     } else {
-      // Like Array#map, skip holes and ignore appends during traversal.
-      index = frame.index++;
-      if (index in frame.children) {
-        child = frame.children[index];
-        result.push(copyNode(child, key));
-        if (hasChildren(child, key)) descend(child);
-      }
+      result.push(copyNode(child, key));
+      if (hasChildren(child, key)) descendByKey(child);
     }
   }
 
