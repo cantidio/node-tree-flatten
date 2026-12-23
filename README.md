@@ -72,7 +72,8 @@ For TypeScript in CommonJS mode, use `import flatten = require('tree-flatten')`.
 ### `flatten(root, key)`
 
 Pass a single root object and the property key for its child arrays.
-Strings, symbols and numeric keys work. There is no default child key.
+Strings, symbols and numeric keys work. For compatibility with 1.0.0,
+omitting `key` selects the property named `"undefined"`.
 
 - The returned array starts with the root. Each child and its descendants
   appear before the next sibling, in array order.

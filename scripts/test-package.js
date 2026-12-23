@@ -6,8 +6,13 @@ const { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require('no
 const { tmpdir } = require('node:os');
 const { join, resolve } = require('node:path');
 
-const cwd = mkdtempSync(join(tmpdir(), 'tree-flatten-'));
 const npm = process.env.npm_execpath;
+if (!npm) {
+  console.error('Run this check with "npm run test:package".');
+  process.exit(1);
+}
+
+const cwd = mkdtempSync(join(tmpdir(), 'tree-flatten-'));
 
 function run(...args) {
   execFileSync(process.execPath, args, { cwd, stdio: 'inherit' });

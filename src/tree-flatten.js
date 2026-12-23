@@ -37,14 +37,16 @@ function flattenChildren(root, key, result) {
   function descend(node) {
     var children = node[key];
 
-    // Arrays from other realms have their own Array.prototype.map.
     var map = children.map;
+    // Cross-realm arrays inherit a different native map from their own Array.prototype.
+    // Treat a different map as custom if it's an own property or the prototype isn't an array.
     var customMap =
       map !== Array.prototype.map &&
       (!Array.isArray(Object.getPrototypeOf(children)) ||
         Object.prototype.hasOwnProperty.call(children, 'map'));
 
-    // Keep 1.0.0's behavior for non-arrays and overridden map methods.
+    // Preserve 1.0.0's map/reduce behavior for non-arrays and custom map methods.
+    // This fallback still recurses, so deep nesting can exhaust the call stack.
     if (!Array.isArray(children) || customMap) {
       result = result.concat(
         map
