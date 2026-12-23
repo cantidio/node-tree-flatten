@@ -1,6 +1,6 @@
 {
   "name": "tree-flatten",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Flatten a tree into a depth-first array of shallow copies without mutating the input",
   "author": "Cantidio Fontes <aniquilatorbloody@gmail.com>",
   "license": "MIT",

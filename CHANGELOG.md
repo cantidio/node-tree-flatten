@@ -1,16 +1,17 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 (2026-12-23)
 
-- Added TypeScript declarations for the package and both existing CommonJS entry files.
-- Replaced recursive traversal of ordinary child arrays with an explicit stack.
-  Deep trees no longer exhaust the JavaScript call stack.
-- Removed repeated concatenation of partial results for ordinary arrays.
-- Preserved depth-first order, shallow copies, shared subtrees, CommonJS paths
-  and ES module default imports. Cycles still throw `RangeError`, now with a
-  descriptive message.
-- Replaced the legacy build and test tools with native Node tests, packed
-  consumer checks and benchmarks against npm 1.0.0.
+- Added TypeScript declarations that infer the output rows and omit the
+  selected child key. CommonJS paths and ES module default imports still work.
+- Switched to iterative depth-first traversal for ordinary child arrays.
+  Deep trees no longer exhaust the call stack, and wide trees avoid repeated
+  array concatenation. Traversal order and shallow-copy behavior are unchanged.
+- Added explicit cycle detection along the current path. Cycles still throw
+  `RangeError`, now with a clearer message. Shared subtrees still appear once
+  per occurrence.
+- Added regression tests and benchmarks against npm 1.0.0. The test suite
+  also installs the npm tarball and runs JavaScript and TypeScript examples.
 
 ## 1.0.0 (2016-03-25)
 
